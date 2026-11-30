@@ -102,7 +102,7 @@ for n, pin, q, tp, oldp in CH:
          'C5343335', 'SS56B', 'Flyback Schottky 60V 5A, output %s' % pin,
          (x0 + 20.32, 58.42), {1: fb, 2: out}, rot=270)
     part('DZ%d' % n, oldp + '-1', 'Device:D_Zener', 'SMBJ15A', 'SMB_L4.6-W3.6-LS5.3-RD',
-         'C908796', 'SMBJ15A', 'Flyback clamp TVS 15V (fast decay), output %s' % pin,
+         'C113988', 'SMBJ15A', 'Flyback clamp TVS 15V (fast decay), output %s' % pin,
          (x0 + 20.32, 33.02), {1: fb, 2: '+24V'}, rot=90)
     part('TVS%d' % n, oldp + '-3', 'uno24v:D_TVS_A1K2', 'SMBJ58A', 'SMB_L4.6-W3.6-LS5.3-R-RD',
          'C41376102', 'SMBJ58A', 'Drain-source TVS 58V, output %s' % pin,

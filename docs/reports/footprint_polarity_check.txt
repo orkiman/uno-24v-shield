@@ -2,7 +2,7 @@ refs / LCSC / our footprint / result / polarity
 C1,C2,C3,C4                  C1592      C0603                                        footprint = JLCPCB   
 D1                           C116100    SOD-123FL_L2.7-W1.8-LS3.8-RD                 footprint = JLCPCB   cathode = pin 1 (C), JLC silk: band at pad 1, band at pad 1 -> OK
 DF1,DF2,DF3,DF4              C5343335   SMB_L4.6-W3.7-LS5.4-RD                       footprint = JLCPCB   cathode = pin 1 (K), JLC silk: band at pad 1, band at pad 1 -> OK
-DZ1,DZ2,DZ3,DZ4              C908796    SMB_L4.6-W3.6-LS5.3-RD                       footprint = JLCPCB   cathode = pin 1 (C), JLC silk: band at pad 1, band at pad 1 -> OK
+DZ1,DZ2,DZ3,DZ4              C113988    SMB_L4.6-W3.6-LS5.3-RD                       footprint = JLCPCB   cathode = pin 1 (K), JLC silk: band at pad 1, band at pad 1 -> OK
 F1                           C19723490  F1812                                        footprint = JLCPCB   
 J1,J3                        C358689    HDR-TH_8P-P2.54-H-M                          footprint = JLCPCB   
 J2                           C57369     HDR-TH_10P-P2.54-V-M-1                       footprint = JLCPCB   
