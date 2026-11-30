@@ -705,7 +705,33 @@ SILK_MOVE = {
 }
 
 
+# usage notes printed on the back (mirrored), 1 mm text; vias are tented, so
+# printing over them is fine
+BACK_NOTES = [
+    'POWER 12-28VDC',
+    'OUT D8-11: 2A/ch 5A total, sinks to GND',
+    'IN D2-5: 5-30V = LOW, use INPUT_PULLUP',
+    'RS232 D0/D1: fit JP1, remove for USB upload',
+]
+BACK_NOTES_BOX = (130.0, 100.0, 36.4, 7.6)   # x, y, w, h (mm); free of pads and labels
+
+
 def add_silk(board):
+    x, y, w, h = BACK_NOTES_BOX
+    pitch = h / len(BACK_NOTES)
+    for i, line in enumerate(BACK_NOTES):
+        t = pcbnew.PCB_TEXT(board)
+        t.SetText(line)
+        t.SetLayer(pcbnew.B_SilkS)
+        t.SetTextSize(pcbnew.VECTOR2I(mm(1.0), mm(1.0)))
+        t.SetTextThickness(mm(0.15))
+        t.SetMirrored(True)
+        t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT)
+        t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
+        # mirrored + left-justified grows towards -x in board view: anchor on the right edge
+        t.SetPosition(P(x + w - 0.2, y + pitch * (i + 0.5)))
+        board.Add(t)
+
     j5 = {p.GetNumber(): p.GetPosition() for p in board.FindFootprintByReference('J5').Pads()}
     for num, txt in [(str(k), '+24V' if v == '+24V_IN' else v) for k, v in design.PARTS['J5']['nets'].items()]:
         t = pcbnew.PCB_TEXT(board)
